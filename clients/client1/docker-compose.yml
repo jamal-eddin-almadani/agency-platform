@@ -1,0 +1,18 @@
+services:
+  client1:
+    image: nginx:alpine
+    container_name: client1
+    restart: unless-stopped
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.client1.rule=Host(`client1.local`)"
+      - "traefik.http.routers.client1.entrypoints=web"
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
+
